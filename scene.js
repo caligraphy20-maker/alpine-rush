@@ -45,7 +45,7 @@ vec3 horizon(vec3 d){
   float side=abs(az);
   float bearing=side<1.570796?az:sign(az)*(3.141593-side);
   float forward=clamp(bearing,-.992,.992);
-  vec2 uv=vec2(.5+forward*.32,.53+pitch*.953);
+  vec2 uv=vec2(.5+forward*.486,.673+pitch*.953);
   vec2 puff=vec2(d.x+.69*d.z+clock*.013,d.y*1.38);
   vec3 n=texture2D(grain,puff*.008).rgb-.5;
   vec2 curl=puff+.052*n.zy;

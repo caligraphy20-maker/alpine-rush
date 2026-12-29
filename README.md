@@ -12,6 +12,6 @@
 
 ## 素材与使用说明
 
-山景、雪地、松树与环境音为生成素材。Three.js 许可见 [three-LICENSE.txt](three-LICENSE.txt)。
+四张雪山全景分别用于清晨、正午、午后和傍晚，两张山壁与雾林照片用于侧面远景。雪地、松树与环境音为生成素材。Three.js 许可见 [three-LICENSE.txt](three-LICENSE.txt)。
 
 [模型使用说明](MODEL.txt)
