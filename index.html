@@ -85,9 +85,9 @@
 </div>
 <dialog id="mixer" aria-labelledby="mixTitle">
   <div class="mixRow"><strong id="mixTitle">声音设置</strong><button id="mixClose" aria-label="关闭设置">×</button></div>
-  <div class="mixRow" hidden><label for="musicVolume">背景音乐</label><button role="switch" aria-label="背景音乐开关" id="musicEnabled"></button></div>
-  <div class="mixRow" hidden><input type="range" id="musicVolume" min="0" max="100"><output for="musicVolume"></output></div>
-
+  <div class="mixRow"><label for="musicVolume">背景音乐</label><button role="switch" aria-label="背景音乐开关" id="musicEnabled"></button></div>
+  <div class="mixRow"><input type="range" id="musicVolume" min="0" max="100"><output for="musicVolume"></output></div>
+  <p class="mixNote">每局滑行 5 秒后，音乐从头淡入。关闭音乐仍保留环境音。</p>
   <label for="effectsVolume">滑雪音效</label>
   <div class="mixRow"><input type="range" id="effectsVolume" min="0" max="100"><output for="effectsVolume"></output></div>
   <div class="mixRow mixFooter"><button id="masterMute">全部静音 · M</button><button id="mixDone">完成</button></div>
