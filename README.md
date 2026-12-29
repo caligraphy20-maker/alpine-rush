@@ -14,4 +14,4 @@
 
 山景、雪地、松树与环境音为生成素材。Three.js 许可见 [three-LICENSE.txt](three-LICENSE.txt)。
 
-角色汐光的面部改造自「椛暗式-姵儿 Ver1.0」。模型作者 椛暗，人物设定 Pre，企划原案 王乾龙Ashsteins，人物版权 上海鹏拜信息技术有限公司（Playbox）。请保留署名并遵守 [模型原始条款](MODEL.txt)，商业使用请联系权利方。
+[模型使用说明](MODEL.txt)
