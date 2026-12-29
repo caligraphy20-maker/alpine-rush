@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>逐雪 · ALPINE RUSH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="home">
+<canvas id="world"></canvas><canvas id="fx"></canvas><div class="shade"></div>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="peak" viewBox="0 0 100 64">
+<path fill="currentColor" stroke="none" d="M0 62 37 3 59 39H48L37 23 13 62ZM26 62 64 3 100 62H85L64 26 41 62ZM54 62 65 45 76 62Z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M8 8c0-6 9-6 9 0 0 3-5 3-5 6v.6M12 19v.2" stroke-width="2.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="hold" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 4h12v5q0 7-6 7T6 9zM6 6H2q0 6 5 6m11-6h4q0 6-5 6m5 0M12 16v5m-5 0h10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path stroke-width="3" d="m4 5 7 7-7 7m9-14 7 7-7 7"/></symbol>
+<symbol id="morning" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M2 12l1 .4M22 12l-1 .4M12 8V2m-3 3 3-3 3 3M5 7l1 1m13-1-1 1"/></symbol>
+<symbol id="mid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="pm" viewBox="0 0 24 24"><path d="M7 20a4 4 0 0 1 0-8 5 5 0 0 1 10 1 3.5 3.5 0 1 1 1 7ZM5 10a5 5 0 0 1 9-3M9 2v1M3 4l1 1M2 9H1m15-6-1 1"/></symbol>
+<symbol id="eve" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M2 12l1 .4M22 12l-1 .4M12 8V2m-3 3 3 3 3-3M5 7l1 1m13-1-1 1"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg><use href="#peak"/></svg><span>ALPINE <b>RUSH</b></span></div>
+  <div id="telemetry"><span id="lightName"></span><strong id="distance">0 m</strong><span id="score"></span></div>
+  <nav>
+    <button id="viewBtn" title="切换视角 V 或 1、2、3"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>第一人称</span><kbd>V</kbd></button>
+    <button id="audioBtn" title="声音设置" aria-haspopup="dialog"><svg><use href="#sound"/></svg></button>
+    <button id="layoutBtn" aria-label="按键布局">布局</button>
+    <button id="helpBtn" title="玩法说明"><svg><use href="#help"/></svg></button>
+    <button id="fullBtn" title="全屏 F"><svg><use href="#expand"/></svg></button>
+    <button id="pauseBtn" title="暂停 Esc"><svg><use href="#hold"/></svg></button>
+  </nav>
+</header>
+<main id="home">
+  <section class="title">
+    <div class="tag"><i></i>高山双板 · 无尽滑降</div>
+    <h1>逐雪</h1>
+    <button class="primary" id="begin"><span>开始滑行</span><svg><use href="#arrow"/></svg></button>
+    <div class="best"><svg><use href="#cup"/></svg>最远纪录 <b id="best">0 m</b></div>
+  </section>
+  <section id="times">
+    <div class="controlSet">
+      <button id="scheme" type="button" title="切换地面操作方式" aria-pressed="false">经典模式</button>
+      <span id="mapping"></span>
+    </div>
+    <div class="timeHead">出发时段</div>
+    <div class="seasons">
+    <button aria-pressed="true"><svg><use href="#morning"/></svg>清晨</button>
+    <button><svg><use href="#mid"/></svg>正午</button>
+    <button><svg><use href="#pm"/></svg>午后</button>
+    <button><svg><use href="#eve"/></svg>傍晚</button>
+    </div>
+  </section>
+</main>
+<div id="hud">
+  <div id="preview" hidden><span>前方雪道</span></div>
+  <div id="power" hidden></div>
+  <div id="speedo"><span id="actionName"></span><strong id="speed">0</strong> KM/H<div><i id="bar"></i></div></div>
+  <div id="callout"></div>
+  <div id="flight"><b></b><div><i></i></div></div>
+  <div id="hint"></div>
+  <div class="touch">
+   <div class="steer"><button data-key="KeyA" aria-label="左转">◀</button><button data-key="KeyD" aria-label="右转">▶</button></div>
+   <div class="moves">
+    <button data-key="KeyX" data-air="KeyQ" data-label="压刃" data-trick="左转体">压刃</button>
+    <button data-key="ShiftLeft" data-air="KeyE" data-label="加速" data-trick="右转体">加速</button>
+    <button data-key="Brake" data-air="KeyS" data-label="减速" data-trick="后翻">减速</button>
+    <button data-key="Space" data-air="KeyW" data-label="跳跃" data-trick="前翻" id="jumpBtn">跳跃</button>
+   </div>
+  </div>
+</div>
+<div id="modal" hidden>
+ <section class="box">
+   <div class="tag" id="kicker"></div>
+   <h2 id="modalTitle"></h2>
+   <div id="content"></div>
+   <button id="pauseAudio">声音设置</button>
+   <button id="pauseLayout">按键布局</button>
+   <div class="actions"><button class="primary" id="action"></button><button id="return">回到首页</button></div>
+ </section>
+</div>
+<dialog id="mixer" aria-labelledby="mixTitle">
+  <div class="mixRow"><strong id="mixTitle">声音设置</strong><button id="mixClose" aria-label="关闭设置">×</button></div>
+  <div class="mixRow" hidden><label for="musicVolume">背景音乐</label><button role="switch" aria-label="背景音乐开关" id="musicEnabled"></button></div>
+  <div class="mixRow" hidden><input type="range" id="musicVolume" min="0" max="100"><output for="musicVolume"></output></div>
+
+  <label for="effectsVolume">滑雪音效</label>
+  <div class="mixRow"><input type="range" id="effectsVolume" min="0" max="100"><output for="effectsVolume"></output></div>
+  <div class="mixRow mixFooter"><button id="masterMute">全部静音 · M</button><button id="mixDone">完成</button></div>
+</dialog>
+<dialog id="layoutEditor" aria-labelledby="padTitle">
+ <div class="padBar"><strong id="padTitle"></strong><button id="padReset">恢复默认</button><button id="padCancel">取消</button><button id="padSave">保存</button></div>
+ <div id="padField"><span>拖动按键调整位置 · 重叠时交换</span></div>
+</dialog>
+<script src="three.min.js"></script>
+<script src="assets.js"></script>
+<script src="scenery.js"></script>
+<script src="sound.js"></script>
+<script src="descent.js"></script>
+<script src="scene.js"></script>
+<script src="equipment.js"></script>
+<script src="motion.js"></script>
+<script src="avatar.js"></script>
+<script src="boots.js"></script>
+<script src="skier.js"></script>
+<script src="game.js"></script>
+<script src="layout.js"></script>
+</body></html>
